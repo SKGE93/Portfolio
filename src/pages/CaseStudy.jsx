@@ -1,10 +1,6 @@
 import { useEffect, useState } from 'react';
+import { rich } from '../utils/rich';
 import './CaseStudy.css';
-
-// Turns **text** into <strong> so case study data can stay plain strings.
-function rich(text) {
-  return text.split(/\*\*(.+?)\*\*/g).map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : part));
-}
 
 function Visual({ src, alt, caption }) {
   const [missing, setMissing] = useState(false);
